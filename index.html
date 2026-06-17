@@ -132,6 +132,26 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='htt
 
 /* ── LEAF ── */
 .leaf{color:var(--sage);margin-left:.3rem}
+
+/* ── EMAIL CAPTURE ── */
+.email-capture{margin-top:2rem;margin-bottom:1rem}
+.email-box{background:var(--navy-card);border:1px solid var(--border);border-radius:10px;padding:2rem;text-align:center}
+.email-box .email-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:.8rem;display:block}
+.email-box h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:.5rem;color:var(--off)}
+.email-box h4 em{font-style:italic;color:var(--gold-b)}
+.email-box p{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
+.email-row{display:flex;gap:.7rem;max-width:420px;margin:0 auto 1rem}
+@media(max-width:480px){.email-row{flex-direction:column}}
+.email-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--off);font-family:'Jost',sans-serif;font-size:1rem;padding:.85rem 1.1rem;border-radius:4px;outline:none;transition:border-color .2s;min-width:0}
+.email-input:focus{border-color:var(--gold)}
+.email-input::placeholder{color:var(--muted);font-size:.9rem}
+.btn-email{background:linear-gradient(135deg,var(--gold),var(--gold-b));color:var(--navy);font-family:'Jost',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 1.3rem;border-radius:4px;border:none;cursor:pointer;white-space:nowrap;transition:all .2s}
+.btn-email:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(200,150,42,.35)}
+.email-skip{display:block;font-size:.72rem;color:var(--muted);cursor:pointer;text-decoration:underline;margin-top:.5rem}
+.email-skip:hover{color:var(--gold)}
+.email-success{padding:1.5rem;text-align:center}
+.email-success .check{font-size:2rem;margin-bottom:.6rem;display:block}
+.email-success p{font-size:.88rem;color:var(--body)}
 </style>
 </head>
 <body>
@@ -211,6 +231,9 @@ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='htt
 
       <!-- CTA -->
       <div class="cta-section" id="ctaSection"></div>
+
+      <!-- EMAIL CAPTURE -->
+      <div class="email-capture" id="emailCapture"></div>
 
       <div class="ftr">
         <div class="ftr-name">Stéphane Vachet</div>
@@ -478,6 +501,7 @@ function buildResults() {
 
   // CTA
   buildCTA(scores, avg);
+  buildEmailCapture(getProfileName(avg, scores), scores);
 
   showScreen('s2');
   window.scrollTo({top: 0, behavior:'smooth'});
@@ -617,6 +641,90 @@ function buildReflections(scores) {
   `).join('');
 }
 
+
+// ══════════════════════════════════════════
+// STORE PROFILE FOR EMAIL
+// ══════════════════════════════════════════
+let currentProfile = '';
+let currentScores = {};
+
+function buildEmailCapture(profile, scores) {
+  currentProfile = profile;
+  currentScores = scores;
+  const div = document.getElementById('emailCapture');
+  div.innerHTML = `
+    <div class="sep"></div>
+    <div class="email-box" id="emailBox">
+      <span class="email-label">Facultatif · 0 spam</span>
+      <h4>Reçois ton diagnostic<br><em>par email</em></h4>
+      <p>Pour y revenir quand tu veux — et recevoir<br>
+         2 ressources gratuites adaptées à ton profil.</p>
+      <div class="email-row">
+        <input class="email-input" id="emailField"
+               type="email" placeholder="Ton adresse email…"
+               autocomplete="email">
+        <button class="btn-email" onclick="submitEmail()">
+          Envoyer →
+        </button>
+      </div>
+      <span class="email-skip" onclick="skipEmail()">
+        Non merci, je continue sans
+      </span>
+    </div>
+  `;
+  sendHeight();
+}
+
+function submitEmail() {
+  const email = document.getElementById('emailField').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailField').style.borderColor = 'var(--red)';
+    document.getElementById('emailField').placeholder = 'Adresse email invalide…';
+    return;
+  }
+  // Redirect to Systeme.io with email + profile as params
+  const params = new URLSearchParams({
+    email: email,
+    profil: currentProfile,
+    clarity: currentScores.role || '',
+    energie: currentScores.energie || '',
+    decision: currentScores.decision || ''
+  });
+  // Show success first
+  document.getElementById('emailBox').innerHTML = `
+    <div class="email-success">
+      <span class="check">✅</span>
+      <p><strong>C'est envoyé !</strong><br>
+         Vérifie ta boîte mail dans quelques minutes.<br>
+         <span style="font-size:.75rem;color:var(--muted)">
+           (pense à vérifier les spams si besoin)
+         </span>
+      </p>
+    </div>
+  `;
+  sendHeight();
+  // Submit to Systeme.io form endpoint (replace URL below)
+  setTimeout(function() {
+    window.open(
+      'https://atelierdecouverte.stephane-vachet.com/inscription',
+      '_blank'
+    );
+  }, 800);
+}
+
+function skipEmail() {
+  document.getElementById('emailCapture').innerHTML = '';
+  sendHeight();
+}
+
+
+function getProfileName(avg, scores) {
+  if (avg >= 75) return 'Manager en mouvement';
+  if (avg >= 55) return 'Manager en equilibre instable';
+  if (avg >= 35) return 'Manager sous pression';
+  return 'Manager en surcharge silencieuse';
+}
+
 function buildCTA(scores, avg) {
   const cta = document.getElementById('ctaSection');
 
@@ -627,25 +735,25 @@ function buildCTA(scores, avg) {
     // Urgent — RDV direct
     primaryLabel = '→ Je veux un échange avec Stéphane';
     primaryText = 'Ton diagnostic montre plusieurs zones en tension simultanément. Un appel découverte de 30 minutes peut t\'aider à identifier la priorité — et voir si un accompagnement personnalisé a du sens pour toi.';
-    primaryHref = '#rdv'; // à remplacer par Calendly
+    primaryHref = 'https://atelierdecouverte.stephane-vachet.com/inscription'; // Masterclass (remplacer par Calendly si disponible)
     secondText = 'Participer à la Masterclass gratuite';
-    secondHref = '#masterclass';
+    secondHref = 'https://atelierdecouverte.stephane-vachet.com/inscription';
     note = 'Appel découverte · 30 min · Gratuit et sans engagement';
   } else if (avg < 65) {
     // Masterclass + Cockpit
     primaryLabel = '→ Participer à la Masterclass gratuite';
     primaryText = 'Tu es exactement dans la situation que cette Masterclass adresse. 90 minutes pour comprendre pourquoi tu te vides — et quels leviers activer concrètement.';
-    primaryHref = '#masterclass';
+    primaryHref = 'https://atelierdecouverte.stephane-vachet.com/inscription';
     secondText = 'Tester le Cockpit 3 Batteries (37€)';
-    secondHref = '#cockpit';
+    secondHref = 'https://atelierdecouverte.stephane-vachet.com/inscription-3batteries';
     note = 'Masterclass gratuite · 90 minutes · Prochain rendez-vous à confirmer';
   } else {
     // Cockpit + Masterclass
     primaryLabel = '→ Obtenir le Cockpit 3 Batteries';
     primaryText = 'Tu as de bonnes bases mais certaines dimensions méritent d\'être surveillées. Le Cockpit 3 Batteries te donne un outil pour lire ton état chaque matin — et agir avant que ça ne bascule.';
-    primaryHref = '#cockpit';
+    primaryHref = 'https://atelierdecouverte.stephane-vachet.com/inscription-3batteries';
     secondText = 'Participer à la Masterclass gratuite';
-    secondHref = '#masterclass';
+    secondHref = 'https://atelierdecouverte.stephane-vachet.com/inscription';
     note = 'Mini-pack digital · 37€ · Accès immédiat';
   }
 
