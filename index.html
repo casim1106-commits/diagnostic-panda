@@ -4,20 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6f8fa">
-<title>Diagnostic Prise de Poste — Stéphane Vachet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<title>Diagnostic PANDA | Prise de poste managériale – Stéphane Vachet</title>
+<meta name="description" content="Dix questions pour prendre du recul sur ta prise de poste managériale. Radar personnalisé, pistes concrètes et résultats gratuits.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnostic PANDA | Où en es-tu dans ta prise de poste ?">
+<meta property="og:description" content="10 questions, 5 dimensions, un radar et des pistes d’action. Gratuit, sans adresse email obligatoire.">
+<meta property="og:url" content="https://casim1106-commits.github.io/diagnostic-panda/">
+<meta property="og:image" content="https://casim1106-commits.github.io/diagnostic-panda/partage-panda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diagnostic PANDA. 10 questions pour faire le point sur ta prise de poste.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://casim1106-commits.github.io/diagnostic-panda/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
+@font-face{font-family:'Bebas Neue';src:url('fonts/bebas-neue.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter-regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter-bold.ttf') format('truetype');font-weight:600 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#1b2a3a;--blue:#2f5f86;--sky:#e3eef6;--paper:#f6f8fa;--line:#d5dee7;--peach:#d98a58;--green:#1b8a5f;--muted:#52647a;
+  --ink:#1b2a3a;--blue:#2f5f86;--sky:#e3eef6;--paper:#f6f8fa;--line:#d5dee7;--peach:#d98a58;--green:#16724e;--muted:#52647a;
   --red:#b4492a;--white:#fff;
 }
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-weight:400;line-height:1.65;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased}
-.bebas,h1,h2,h3,h4{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:400;line-height:1.65;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased}
+.bebas,h1,h2,h3,h4{font-family:'Bebas Neue',Impact,'Arial Narrow',system-ui,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
 
 .app{position:relative;max-width:720px;margin:0 auto;padding:0 1.5rem 4rem}
 
@@ -42,7 +53,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
 /* QUESTION CARD */
 .q-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.8rem;margin-bottom:1.5rem;animation:slideIn .35s ease}
 @keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.q-text{font-family:'Inter',sans-serif;font-size:clamp(1.1rem,3vw,1.3rem);font-weight:600;line-height:1.4;margin-bottom:1.4rem;color:var(--ink)}
+.q-text{font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.1rem,3vw,1.3rem);font-weight:600;line-height:1.4;margin-bottom:1.4rem;color:var(--ink)}
 
 .options{display:flex;flex-direction:column;gap:.6rem}
 .opt{display:flex;align-items:flex-start;gap:.9rem;padding:.9rem 1.1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:all .2s;text-align:left;font-family:inherit}
@@ -54,16 +65,16 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
 
 /* NAV */
 .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;gap:1rem}
-.btn-back{background:none;border:2px solid var(--blue);color:var(--blue);font-family:'Inter',sans-serif;font-size:.86rem;font-weight:700;padding:.7rem 1.4rem;border-radius:999px;cursor:pointer;transition:all .2s}
+.btn-back{background:none;border:2px solid var(--blue);color:var(--blue);font-family:'Inter',system-ui,sans-serif;font-size:.86rem;font-weight:700;padding:.7rem 1.4rem;border-radius:999px;cursor:pointer;transition:all .2s}
 .btn-back:hover{background:var(--sky)}
-.btn-next{background:var(--blue);color:#fff;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;padding:.9rem 2rem;border-radius:999px;border:none;cursor:pointer;transition:all .2s;opacity:.4;pointer-events:none}
+.btn-next{background:var(--blue);color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:.95rem;font-weight:700;padding:.9rem 2rem;border-radius:999px;border:none;cursor:pointer;transition:all .2s;opacity:.4;pointer-events:none}
 .btn-next.active{opacity:1;pointer-events:auto}
 .btn-next.active:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(47,95,134,.28)}
 
 /* INTRO */
 .intro-block{text-align:center;padding:.5rem 0 1.8rem}
 .intro-block p{color:var(--ink);margin-bottom:1.2rem;font-size:1rem;font-weight:600}
-.name-input{width:100%;max-width:380px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-family:'Inter',sans-serif;font-size:1.15rem;font-weight:600;text-align:center;padding:.9rem 1.5rem;border-radius:999px;outline:none;transition:border-color .2s}
+.name-input{width:100%;max-width:380px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:1.15rem;font-weight:600;text-align:center;padding:.9rem 1.5rem;border-radius:999px;outline:none;transition:border-color .2s}
 .name-input:focus{border-color:var(--blue)}
 .name-input::placeholder{color:var(--muted);font-weight:400}
 
@@ -84,7 +95,7 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
 .score-label{font-size:.82rem;font-weight:600;color:var(--ink)}
 .score-track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
 .score-fill{height:100%;border-radius:6px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
-.score-val{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.5rem;color:var(--blue);text-align:right;line-height:1}
+.score-val{font-family:'Bebas Neue',Impact,'Arial Narrow',system-ui,sans-serif;font-size:1.5rem;color:var(--blue);text-align:right;line-height:1}
 
 .profil-banner{background:var(--sky);border:1px solid var(--line);border-left:5px solid var(--peach);border-radius:22px;padding:1.6rem 1.8rem;margin-bottom:2rem;text-align:left}
 .profil-banner .profil-tag{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:.4rem;display:block}
@@ -100,9 +111,9 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
 
 /* CTA */
 .cta-section{margin-top:2rem}
-.cta-primary{display:block;width:100%;background:var(--blue);color:#fff;font-family:'Inter',sans-serif;font-size:1rem;font-weight:700;padding:1.1rem;border-radius:999px;border:none;cursor:pointer;text-decoration:none;text-align:center;transition:all .2s;margin-bottom:.8rem}
+.cta-primary{display:block;width:100%;background:var(--blue);color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:1rem;font-weight:700;padding:1.1rem;border-radius:999px;border:none;cursor:pointer;text-decoration:none;text-align:center;transition:all .2s;margin-bottom:.8rem}
 .cta-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(47,95,134,.3)}
-.cta-secondary{display:block;width:100%;background:none;color:var(--blue);font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;padding:1rem;border-radius:999px;border:2px solid var(--blue);cursor:pointer;text-decoration:none;text-align:center;transition:all .2s;margin-bottom:.8rem}
+.cta-secondary{display:block;width:100%;background:none;color:var(--blue);font-family:'Inter',system-ui,sans-serif;font-size:.95rem;font-weight:700;padding:1rem;border-radius:999px;border:2px solid var(--blue);cursor:pointer;text-decoration:none;text-align:center;transition:all .2s;margin-bottom:.8rem}
 .cta-secondary:hover{background:var(--sky)}
 .cta-note{text-align:center;font-size:.8rem;color:var(--muted);margin-top:.5rem}
 .or-divider{text-align:center;font-size:.78rem;color:var(--muted);margin:.4rem 0;position:relative}
@@ -114,36 +125,70 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
 /* FOOTER */
 .ftr{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--line);margin-top:3rem}
 .ftr-panda{width:48px;height:auto;margin:0 auto .5rem;display:block}
-.ftr-name{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.5rem;color:var(--ink);letter-spacing:.06em;margin-bottom:.2rem;text-transform:uppercase}
+.ftr-name{font-family:'Bebas Neue',Impact,'Arial Narrow',system-ui,sans-serif;font-size:1.5rem;color:var(--ink);letter-spacing:.06em;margin-bottom:.2rem;text-transform:uppercase}
 .ftr p{font-size:.78rem;color:var(--muted)}
 
 .screen{display:none}
 .screen.active{display:block}
 .leaf{color:var(--green);margin-left:.3rem}
 
-/* EMAIL */
-.email-capture{margin-top:2rem;margin-bottom:1rem}
-.email-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2rem;text-align:center}
-.email-box .email-label{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.8rem;display:block}
-.email-box h4{font-size:2rem;line-height:1.05;margin-bottom:.6rem;color:var(--ink)}
-.email-box h4 em{font-style:normal;color:var(--blue)}
-.email-box p{font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
-.email-row{display:flex;gap:.7rem;max-width:440px;margin:0 auto 1rem}
-@media(max-width:480px){.email-row{flex-direction:column}}
-.email-input{flex:1;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font-family:'Inter',sans-serif;font-size:1rem;padding:.85rem 1.2rem;border-radius:999px;outline:none;transition:border-color .2s;min-width:0}
-.email-input:focus{border-color:var(--blue)}
-.email-input::placeholder{color:var(--muted);font-size:.92rem}
-.btn-email{background:var(--blue);color:#fff;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;padding:.85rem 1.4rem;border-radius:999px;border:none;cursor:pointer;white-space:nowrap;transition:all .2s}
-.btn-email:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(47,95,134,.3)}
-.email-skip{display:block;font-size:.78rem;color:var(--muted);cursor:pointer;text-decoration:underline;margin-top:.5rem}
-.email-skip:hover{color:var(--blue)}
-.email-success{padding:1.5rem;text-align:center}
-.email-success .check{font-size:2rem;margin-bottom:.6rem;display:block}
-.email-success p{font-size:.92rem;color:var(--ink)}
+/* V2 - accessibilité, résultats et impression */
+:focus-visible{outline:3px solid #2f5f86;outline-offset:4px}
+button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn-next:not(:disabled){opacity:1;pointer-events:auto}
+.btn-back:disabled{opacity:.45}
+.opt{width:100%;min-height:44px}
+.opt:focus-visible{outline-offset:2px}
+.prog-label{color:var(--blue)}
+.axis-pill{color:var(--ink)!important}
+.q-text{font-weight:600;text-transform:none;letter-spacing:normal}
+.intro-block label{display:block;font-weight:600;margin-bottom:.6rem}
+.small-note{font-size:.84rem;color:var(--muted);max-width:560px;margin:1rem auto;text-align:center}
+.notice{font-size:.86rem;color:var(--muted);padding:1rem 1.15rem;background:#fff;border:1px solid var(--line);border-radius:16px;margin:1.2rem 0}
+.radar-wrap{padding:1rem}
+.radar-wrap svg{display:block;width:100%;height:auto;max-width:580px;margin:auto}
+.radar-wrap svg text{font:600 17px 'Inter',system-ui,sans-serif;fill:var(--ink)}
+.score-label small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.score-val{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.score-row{grid-template-columns:175px 1fr 54px}
+.reflection-item{display:block}
+.reflection-item h3{font-family:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;margin-bottom:.3rem}
+.refl-text{font-size:.93rem}
+.profil-banner h3{font-size:1.55rem}
+.profil-banner ul{margin:.8rem 0 0 1.2rem;font-size:.91rem}
+.profil-banner p+p{margin-top:.7rem}
+.action-panel{margin:1.5rem 0}
+.action-panel .cta-secondary{font-size:.9rem}
+.cta-section p{margin-bottom:1rem}
+.cta-section a:focus-visible,.action-panel button:focus-visible{outline-offset:3px}
+.ftr .signature{margin-top:.6rem;font-weight:700;color:var(--blue)}
+@media(max-width:480px){
+ .app{padding:0 1rem 2rem}.hdr{padding:1.75rem 0 1rem}
+ .hdr h1{font-size:clamp(2rem,8vw,3rem)}.q-card{padding:1.15rem}
+ .nav-row{gap:.5rem}.btn-back,.btn-next{padding:.75rem 1rem;font-size:.84rem}
+ .score-row{grid-template-columns:1fr 52px;gap:.45rem}.score-label{grid-column:1/-1}
+ .radar-wrap{padding:.45rem}.profil-banner{padding:1.15rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ html,body{background:#fff!important;color:#000;font-size:10pt}
+ .app{max-width:none;padding:0}
+ #s0,#s1,.cta-section,.action-panel,.screen:not(.active){display:none!important}
+ .results{animation:none}
+ .results-hdr,.ftr{padding:.4rem 0;margin:.5rem 0}
+ .results-hdr h2{font-size:26pt}
+ .results-panda,.ftr-panda{width:48px;height:auto}
+ .radar-wrap{max-width:110mm;padding:0;margin:0 auto 1rem}
+ .score-row,.reflection-item,.profil-banner,.notice{break-inside:avoid}
+ .score-fill,.radar-wrap svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .scores-grid,.reflections,.profil-banner{margin-bottom:1rem}
+ .sep{display:none}
+}
 </style>
 </head>
 <body>
-<div class="app">
+<main class="app">
+<noscript><p class="notice">Ce diagnostic nécessite JavaScript pour calculer tes résultats. Active JavaScript dans ton navigateur pour continuer.</p></noscript>
 
   <!-- ══════════════════ SCREEN 0 — INTRO ══════════════════ -->
   <div class="screen active" id="s0">
@@ -151,22 +196,26 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
       <img class="hdr-panda" src="panda.webp" alt="Le panda PANDA en costume" width="112" height="120">
       <span class="hdr-badge">Auto-diagnostic · 5 minutes</span>
       <h1>Où en es-tu vraiment<br>dans ta <em>prise de poste</em> ?</h1>
-      <p>10 questions. Un radar personnalisé. Des pistes concrètes — et la prochaine étape juste pour toi.</p>
+      <p>10 questions, un radar personnalisé et des pistes concrètes pour prendre du recul et choisir ta prochaine action.</p>
     </div>
 
     <div class="intro-block">
-      <p>Avant de commencer, comment tu t'appelles ?</p>
-      <input class="name-input" id="prenomInput" type="text" placeholder="Ton prénom…" autocomplete="off" maxlength="30">
+      <label for="prenomInput">Ton prénom ou pseudonyme (facultatif)</label>
+      <input class="name-input" id="prenomInput" type="text" placeholder="Tu peux laisser ce champ vide" autocomplete="off" maxlength="30">
     </div>
 
     <div style="text-align:center">
-      <button class="btn-next" id="startBtn" onclick="startDiag()">Commencer mon diagnostic →</button>
+      <button class="btn-next active" id="startBtn" onclick="startDiag()">Commencer mon diagnostic →</button>
     </div>
-    <p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:1.2rem">Gratuit · Anonyme · Résultat immédiat</p>
+    <p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:1.2rem">Gratuit · Sans inscription · Résultat immédiat</p>
 
+    <p class="notice">Cet auto-diagnostic est un outil de réflexion personnelle. Il propose une photographie de ta situation à partir de tes réponses. Il ne constitue ni une évaluation psychologique ni un diagnostic médical.</p>
+    <p class="small-note">Tes réponses, ton prénom éventuel et tes scores sont traités dans cette page, sans envoi par l’application ni stockage persistant. L’hébergeur et les sites que tu visites peuvent traiter des données techniques de connexion. Si tu es dans une page intégrée, l’hôte reçoit uniquement la hauteur nécessaire à son affichage lorsque son origine est vérifiée.</p>
     <div class="ftr">
       <img class="ftr-panda" src="panda.webp" alt="" width="48" height="52">
       <div class="ftr-name">Stéphane Vachet</div>
+      <p class="signature">Lucidité. Posture. Ancrage.</p>
+      <p>Tenir le cap sans s’oublier.</p>
       <p>Coach & Préparateur Mental · Spécialiste Prise de Poste</p>
     </div>
   </div>
@@ -174,19 +223,19 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
   <!-- ══════════════════ SCREEN 1 — QUESTIONS ══════════════════ -->
   <div class="screen" id="s1">
     <div style="padding:2rem 0 1rem">
-      <div class="prog-wrap">
+      <div class="prog-wrap" aria-live="polite">
         <div class="prog-meta">
           <span class="prog-label" id="axisLabel">Clarté de rôle</span>
           <span class="prog-count" id="qCount">1 / 10</span>
         </div>
-        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:10%"></div></div>
+        <div class="prog-bar" id="progressBar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"><div class="prog-fill" id="progFill" style="width:10%"></div></div>
       </div>
 
       <div id="qContainer"></div>
 
       <div class="nav-row">
-        <button class="btn-back" id="btnBack" onclick="prevQ()">← Précédent</button>
-        <button class="btn-next" id="btnNext" onclick="nextQ()">Suivant →</button>
+        <button class="btn-back" id="btnBack" disabled onclick="prevQ()">← Précédent</button>
+        <button class="btn-next" id="btnNext" disabled onclick="nextQ()">Suivant →</button>
       </div>
     </div>
   </div>
@@ -196,17 +245,19 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
     <div class="results">
       <div class="results-hdr">
         <img class="results-panda" src="panda.webp" alt="" width="84" height="90">
-        <h2>Ton diagnostic,<br><em id="prenomResult"></em></h2>
-        <p>Voici ce que révèle ton radar de prise de poste — et les zones qui méritent ton attention maintenant.</p>
+        <h2 id="resultTitle" tabindex="-1">Ta situation actuelle<em id="prenomResult"></em></h2>
+        <p>Voici une lecture de tes réponses sur les cinq dimensions de la prise de poste.</p>
       </div>
 
       <!-- RADAR -->
       <div class="radar-wrap">
-        <canvas id="radarChart" height="320"></canvas>
+        <div id="radarChart" role="img" aria-label="Radar des cinq dimensions"></div>
+        <p id="radarFallback" hidden class="small-note">Le radar est indisponible. Retrouve toutes les valeurs ci-dessous.</p>
       </div>
 
       <!-- SCORE BARS -->
       <span class="section-title">Tes 5 dimensions</span>
+      <p class="notice">Les scores vont de 25 à 100 points (1 à 4 par réponse). Ils facilitent la réflexion, sans représenter un pourcentage de compétence. Repères pédagogiques : 75 à 100, ressource perçue ; 50 à 74, à consolider ; 25 à 49, point de vigilance. Ces repères ne sont pas cliniques.</p>
       <div class="scores-grid" id="scoresGrid"></div>
 
       <div class="sep"></div>
@@ -220,21 +271,29 @@ body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;fon
 
       <div class="sep"></div>
 
-      <!-- CTA -->
+      <p class="notice">Cet auto-diagnostic est un outil de réflexion personnelle. Il propose une photographie de ta situation à partir de tes réponses. Il ne constitue ni une évaluation psychologique ni un diagnostic médical.</p>
+      <section class="action-panel" aria-label="Conserver ou refaire le diagnostic">
+        <h3 class="section-title">Conserve tes résultats</h3>
+        <p class="small-note">Tu peux imprimer cette page ou sélectionner « Enregistrer en PDF » dans la fenêtre d’impression. Le diagnostic et les deux ressources annoncés par email ne sont actuellement pas envoyés.</p>
+        <button type="button" class="cta-primary" id="printBtn" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+        <button type="button" class="cta-secondary" onclick="restartDiag()">Refaire le diagnostic</button>
+        <button type="button" class="cta-secondary" id="shareBtn" onclick="shareDiagnostic()">Partager le lien du diagnostic</button>
+        <p class="small-note" id="shareStatus" role="status"></p>
+        <input id="shareLink" class="name-input" type="url" aria-label="Lien public à copier" readonly hidden>
+      </section>
       <div class="cta-section" id="ctaSection"></div>
-
-      <!-- EMAIL CAPTURE -->
-      <div class="email-capture" id="emailCapture"></div>
 
       <div class="ftr">
         <img class="ftr-panda" src="panda.webp" alt="" width="48" height="52">
         <div class="ftr-name">Stéphane Vachet</div>
+      <p class="signature">Lucidité. Posture. Ancrage.</p>
+      <p>Tenir le cap sans s’oublier.</p>
         <p>Coach & Préparateur Mental · Pack PANDA</p>
       </div>
     </div>
   </div>
 
-</div><!-- /app -->
+</main><!-- /app -->
 
 <script>
 // ══════════════════════════════════════════
@@ -357,460 +416,216 @@ const QUESTIONS = [
   }
 ];
 
-// ══════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════
+// Calcul pur : même barème et même moyenne arrondie que la V1.
+function calculateScores(responses) {
+  if (!Array.isArray(responses) || responses.length !== QUESTIONS.length ||
+      QUESTIONS.some((q,i) => !Number.isInteger(responses[i]) || responses[i] < 0 || responses[i] >= q.opts.length)) return null;
+  const sums = Object.fromEntries(AXES.map(a => [a.id, 0]));
+  const counts = Object.fromEntries(AXES.map(a => [a.id, 0]));
+  QUESTIONS.forEach((q,i) => { sums[q.axis] += q.opts[responses[i]].score; counts[q.axis]++; });
+  const scores = Object.fromEntries(AXES.map(a => [a.id, Math.round(sums[a.id] / (counts[a.id]*4)*100)]));
+  const avg = Math.round(Object.values(scores).reduce((a,b) => a+b, 0)/AXES.length);
+  const min = Math.min(...Object.values(scores));
+  const max = Math.max(...Object.values(scores));
+  return {scores, avg, min, max,
+    resources: AXES.filter(a => scores[a.id] >= 75).map(a => a.id),
+    consolidate: AXES.filter(a => scores[a.id] >= 50 && scores[a.id] < 75).map(a => a.id),
+    vigilance: AXES.filter(a => scores[a.id] < 50).map(a => a.id),
+    lowest: AXES.filter(a => scores[a.id] === min).map(a => a.id),
+    highest: AXES.filter(a => scores[a.id] === max).map(a => a.id)};
+}
+const classify = score => score >= 75 ? 'Ressource perçue' : score >= 50 ? 'À consolider' : 'Point de vigilance';
+
 let prenom = '';
 let answers = new Array(QUESTIONS.length).fill(null);
 let current = 0;
-
-// ══════════════════════════════════════════
-// INTRO
-// ══════════════════════════════════════════
-const prenomInput = document.getElementById('prenomInput');
-const startBtn = document.getElementById('startBtn');
-
-prenomInput.addEventListener('input', () => {
-  const val = prenomInput.value.trim();
-  startBtn.classList.toggle('active', val.length >= 2);
-});
+const $ = id => document.getElementById(id);
+const prenomInput = $('prenomInput');
+const startBtn = $('startBtn');
 
 prenomInput.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && prenomInput.value.trim().length >= 2) startDiag();
+  if (e.key === 'Enter') { e.preventDefault(); startDiag(); }
 });
-
 function startDiag() {
   prenom = prenomInput.value.trim();
-  if (prenom.length < 2) return;
   showScreen('s1');
   renderQ(0);
 }
-
-// ══════════════════════════════════════════
-// QUESTIONS
-// ══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active',s.id === id));
+  window.scrollTo({top:0, behavior:'instant'});
+  scheduleHeight();
+}
 function renderQ(idx) {
-  const q = QUESTIONS[idx];
-  const axis = AXES.find(a => a.id === q.axis);
+  if (idx < 0 || idx >= QUESTIONS.length) return;
+  const q = QUESTIONS[idx], axis = AXES.find(a => a.id === q.axis);
   current = idx;
-
-  // progress
-  document.getElementById('progFill').style.width = ((idx + 1) / QUESTIONS.length * 100) + '%';
-  document.getElementById('qCount').textContent = (idx + 1) + ' / ' + QUESTIONS.length;
-  document.getElementById('axisLabel').textContent = q.axisLabel;
-  document.getElementById('axisLabel').style.color = axis.color;
-
-  // back btn
-  document.getElementById('btnBack').style.opacity = idx === 0 ? '0.3' : '1';
-  document.getElementById('btnBack').style.pointerEvents = idx === 0 ? 'none' : 'auto';
-
-  // next btn
-  const btnNext = document.getElementById('btnNext');
-  btnNext.textContent = idx === QUESTIONS.length - 1 ? 'Voir mon diagnostic →' : 'Suivant →';
-  btnNext.classList.toggle('active', answers[idx] !== null);
-
-  // render card
-  const container = document.getElementById('qContainer');
-  container.innerHTML = `
-    <span class="axis-pill" style="border-color:${axis.color};color:${axis.color};background:${axis.colorFill}">
-      ${axis.label}
-    </span>
-    <div class="q-card">
-      <p class="q-text">${q.text}</p>
-      <div class="options" id="opts">
-        ${q.opts.map((o,i) => `
-          <button class="opt ${answers[idx] === i ? 'selected' : ''}" onclick="selectOpt(${i})">
-            <span class="opt-letter">${o.l}</span>
-            <span class="opt-text">${o.t}</span>
-          </button>
-        `).join('')}
+  $('progFill').style.width = ((idx+1)/QUESTIONS.length*100)+'%';
+  $('qCount').textContent = (idx+1)+' / '+QUESTIONS.length;
+  $('progressBar').setAttribute('aria-valuenow',idx+1);
+  $('axisLabel').textContent = q.axisLabel;
+  $('btnBack').disabled = idx === 0;
+  $('btnNext').disabled = answers[idx] === null;
+  $('btnNext').classList.toggle('active', answers[idx] !== null);
+  $('btnNext').textContent = idx === QUESTIONS.length-1 ? 'Voir mon diagnostic →' : 'Suivant →';
+  $('qContainer').innerHTML = `
+    <span class="axis-pill" style="border-color:${axis.color};background:${axis.colorFill}">${axis.label}</span>
+    <section class="q-card" aria-labelledby="questionText">
+      <h2 class="q-text" id="questionText" tabindex="-1">${q.text}</h2>
+      <div class="options" id="opts" role="group" aria-labelledby="questionText">
+        ${q.opts.map((o,i) => `<button type="button" class="opt ${answers[idx] === i ? 'selected' : ''}" aria-pressed="${answers[idx]===i}" onclick="selectOpt(${i})"><span class="opt-letter" aria-hidden="true">${o.l}</span><span class="opt-text">${o.t}</span></button>`).join('')}
       </div>
-    </div>
-  `;
+    </section>`;
+  $('questionText').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+  scheduleHeight();
 }
-
 function selectOpt(i) {
+  if (!Number.isInteger(i) || i < 0 || i >= QUESTIONS[current].opts.length) return;
   answers[current] = i;
-  document.querySelectorAll('.opt').forEach((el, j) => {
-    el.classList.toggle('selected', j === i);
+  document.querySelectorAll('.opt').forEach((el,j) => {
+    el.classList.toggle('selected',j===i);
+    el.setAttribute('aria-pressed',j===i);
   });
-  document.getElementById('btnNext').classList.add('active');
+  $('btnNext').disabled = false;
+  $('btnNext').classList.add('active');
 }
-
 function nextQ() {
   if (answers[current] === null) return;
-  if (current === QUESTIONS.length - 1) {
-    buildResults();
-    return;
-  }
-  renderQ(current + 1);
-  window.scrollTo({top: 0, behavior:'smooth'});
+  if (current === QUESTIONS.length-1) buildResults();
+  else renderQ(current+1);
 }
+function prevQ() { if (current>0) renderQ(current-1); }
 
-function prevQ() {
-  if (current === 0) return;
-  renderQ(current - 1);
-  window.scrollTo({top: 0, behavior:'smooth'});
-}
-
-// ══════════════════════════════════════════
-// RESULTS
-// ══════════════════════════════════════════
 function buildResults() {
-  // Compute scores per axis (0–100)
-  const axisScores = {};
-  AXES.forEach(a => { axisScores[a.id] = { total: 0, count: 0 }; });
-
-  QUESTIONS.forEach((q, i) => {
-    if (answers[i] !== null) {
-      axisScores[q.axis].total += q.opts[answers[i]].score;
-      axisScores[q.axis].count++;
-    }
-  });
-
-  const scores = {};
-  AXES.forEach(a => {
-    const s = axisScores[a.id];
-    scores[a.id] = s.count > 0 ? Math.round((s.total / (s.count * 4)) * 100) : 50;
-  });
-
-  const avg = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / AXES.length);
-
-  // Update prenom display
-  document.getElementById('prenomResult').textContent = prenom + ' 🌿';
-
-  // Radar
-  buildRadar(scores);
-
-  // Score bars
-  buildScoreBars(scores);
-
-  // Profile
-  buildProfile(scores, avg);
-
-  // Reflections
-  buildReflections(scores);
-
-  // CTA
-  buildCTA(scores, avg);
-  buildEmailCapture(getProfileName(avg, scores), scores);
-
+  const result = calculateScores(answers);
+  if (!result) { const i=answers.findIndex((v,j)=>!Number.isInteger(v)||v<0||v>=QUESTIONS[j].opts.length); renderQ(i<0?0:i); return; }
+  $('prenomResult').textContent = prenom ? ', '+prenom : '';
+  // Le texte et les valeurs sont indépendants du radar.
+  buildScoreBars(result.scores);
+  buildSituation(result);
+  buildReflections(result);
+  buildCTA();
   showScreen('s2');
-  window.scrollTo({top: 0, behavior:'smooth'});
+  try { buildRadar(result.scores); }
+  catch (_) { $('radarChart').replaceChildren(); $('radarFallback').hidden=false; }
+  $('resultTitle').focus({preventScroll:true});
+  scheduleHeight();
 }
-
+// Radar natif : aucune librairie distante, aucun état Chart.js et aucun canvas réutilisé.
 function buildRadar(scores) {
-  const ctx = document.getElementById('radarChart').getContext('2d');
-  const labels = AXES.map(a => a.label);
-  const data = AXES.map(a => scores[a.id]);
-
-  new Chart(ctx, {
-    type: 'radar',
-    data: {
-      labels,
-      datasets: [{
-        data,
-        backgroundColor: 'rgba(47,95,134,0.16)',
-        borderColor: '#2f5f86',
-        borderWidth: 2,
-        pointBackgroundColor: '#d98a58',
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2,
-        pointRadius: 5,
-        pointHoverRadius: 7
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: true,
-      scales: {
-        r: {
-          min: 0, max: 100,
-          ticks: { display: false, stepSize: 25 },
-          grid: { color: 'rgba(27,42,58,0.12)' },
-          angleLines: { color: 'rgba(27,42,58,0.12)' },
-          pointLabels: {
-            color: '#1b2a3a',
-            font: { family: 'Inter', size: window.innerWidth < 480 ? 10 : 12, weight: '600' }
-          }
-        }
-      },
-      plugins: { legend: { display: false } },
-      animation: { duration: 1200, easing: 'easeInOutQuart' }
-    }
+  const root=$('radarChart');
+  root.replaceChildren();
+  $('radarFallback').hidden=true;
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 500 390');
+  svg.setAttribute('aria-hidden','true');
+  function add(tag,attrs,text) {
+    const n=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));
+    if(text!==undefined)n.textContent=text;
+    svg.append(n); return n;
+  }
+  const center=[250,193], radius=127;
+  const point=(i,value)=>[center[0]+radius*value/100*Math.sin(i*Math.PI*2/5),center[1]-radius*value/100*Math.cos(i*Math.PI*2/5)];
+  const points=values=>values.map((v,i)=>point(i,v).join(',')).join(' ');
+  for(const v of [25,50,75,100]){
+    add('polygon',{points:points([v,v,v,v,v]),fill:'none',stroke:'#c5d2df','stroke-width':1.3});
+  }
+  AXES.forEach((a,i)=>{const [x,y]=point(i,100);add('line',{x1:center[0],y1:center[1],x2:x,y2:y,stroke:'#c5d2df','stroke-width':1.3});});
+  add('polygon',{points:points(AXES.map(a=>scores[a.id])),fill:'#2f5f86','fill-opacity':.20,stroke:'#2f5f86','stroke-width':3,'stroke-linejoin':'round'});
+  AXES.forEach((a,i)=>{const [x,y]=point(i,scores[a.id]);add('circle',{cx:x,cy:y,r:5,fill:'#d98a58',stroke:'#fff','stroke-width':2});});
+  const labels=[['Clarté de rôle',250,34],['Relation à',426,131],['Énergie &',363,334],['Décision &',137,334],['Cap & sens',74,139]];
+  const line2={1:"l’équipe",2:'récupération',3:'légitimité'};
+  labels.forEach(([label,x,y],i)=>{
+    add('text',{x,y,'text-anchor':'middle'},label);
+    if(line2[i]) add('text',{x,y:y+18,'text-anchor':'middle'},line2[i]);
+    add('text',{x,y:y+(line2[i]?38:20),'text-anchor':'middle',style:'font-weight:700;fill:#2f5f86'},String(scores[AXES[i].id]));
   });
+  root.setAttribute('aria-label','Radar : '+AXES.map(a=>a.label+' '+scores[a.id]+' points').join(', ')+'. Voir aussi les scores textuels.');
+  root.append(svg);
 }
-
 function buildScoreBars(scores) {
-  const grid = document.getElementById('scoresGrid');
-  grid.innerHTML = AXES.map(a => {
-    const s = scores[a.id];
-    const label = s >= 75 ? 'Fort' : s >= 50 ? 'En développement' : 'Prioritaire';
-    return `
-      <div class="score-row">
-        <span class="score-label">${a.label}</span>
-        <div class="score-track">
-          <div class="score-fill" style="width:${s}%;background:${a.color}" data-target="${s}"></div>
-        </div>
-        <span class="score-val">${s}</span>
-      </div>
-    `;
-  }).join('');
-
-  // animate bars
-  setTimeout(() => {
-    document.querySelectorAll('.score-fill').forEach(el => {
-      el.style.transition = 'width 1.2s cubic-bezier(.4,0,.2,1)';
-    });
-  }, 100);
+  $('scoresGrid').innerHTML=AXES.map(a=>`<div class="score-row"><span class="score-label">${a.label}<small>${classify(scores[a.id])}</small></span><div class="score-track" aria-hidden="true"><div class="score-fill" style="width:${scores[a.id]}%;background:${a.color}"></div></div><span class="score-val">${scores[a.id]}/100</span></div>`).join('');
 }
-
-function buildProfile(scores, avg) {
-  const weakAxis = AXES.reduce((a, b) => scores[a.id] < scores[b.id] ? a : b);
-  const strongAxis = AXES.reduce((a, b) => scores[a.id] > scores[b.id] ? a : b);
-
-  let profileName, profileDesc;
-
-  if (avg >= 75) {
-    profileName = '🟢 Le Manager en mouvement';
-    profileDesc = `Tu as construit des bases solides dans ta prise de poste. Tu n'es pas sans zone de vigilance — ta dimension "${weakAxis.label}" mérite encore de l'attention — mais globalement tu avances avec une bonne boussole. L'enjeu maintenant : durer, sans t'user.`;
-  } else if (avg >= 55) {
-    profileName = '🟡 Le Manager en équilibre instable';
-    profileDesc = `Tu tiens. Mais tu le sais, certaines choses pèsent davantage qu'elles ne devraient. Ta dimension "${weakAxis.label}" est la zone qui te coûte le plus. L'enjeu : stabiliser ce qui vacille avant que ça ne s'accumule.`;
-  } else if (avg >= 35) {
-    profileName = '🟠 Le Manager sous pression';
-    profileDesc = `Tu es clairement dans une phase exigeante. Plusieurs dimensions sont en tension — et "${weakAxis.label}" est le signal le plus fort. Ce que tu vis est normal dans une prise de poste. Mais sans ajustement, la surcharge s'installe.`;
-  } else {
-    profileName = '🔴 Le Manager en surcharge silencieuse';
-    profileDesc = `Tu portes beaucoup — souvent seul·e. Plusieurs batteries sont au bas niveau. Ce diagnostic n'est pas un jugement, c'est un révélateur. Il y a des leviers concrets à activer, et tu n'as pas à traverser ça sans appui.`;
-  }
-
-  document.getElementById('profilBanner').innerHTML = `
-    <span class="profil-tag">Ton profil dominant</span>
-    <h3>${profileName}</h3>
-    <p>${profileDesc}</p>
-  `;
+function buildSituation(r) {
+  const labels=ids=>ids.map(id=>AXES.find(a=>a.id===id).label).join(' ; ');
+  let title='Des dimensions à consolider';
+  if(r.vigilance.length)title='Des points de vigilance à examiner';
+  else if(r.resources.length===AXES.length)title='Des ressources perçues sur les cinq dimensions';
+  else if(r.consolidate.length===AXES.length)title='Des ressources encore en construction';
+  const equal=r.min===r.max?'Tes cinq dimensions ont le même score. Aucune priorité relative ne peut être distinguée.':
+    (r.lowest.length>1?'Les dimensions les moins élevées sont à égalité : ':'La dimension la moins élevée est : ')+labels(r.lowest)+'.';
+  $('profilBanner').innerHTML=`<span class="profil-tag">Lecture de ta situation</span><h3>${title}</h3>
+    <p>Ton repère moyen est de <strong>${r.avg}/100</strong>. ${equal} La moyenne ne remplace pas l’examen de chaque dimension.</p>
+    <ul><li><strong>Ressources perçues :</strong> ${labels(r.resources)||'Aucune à ce seuil'}</li>
+    <li><strong>À consolider :</strong> ${labels(r.consolidate)||'Aucune à ce seuil'}</li>
+    <li><strong>Points de vigilance :</strong> ${labels(r.vigilance)||'Aucun à ce seuil'}</li></ul>
+    ${r.vigilance.length?'<p>Si les difficultés sont importantes ou persistent, rapproche-toi d’un soutien adapté : hiérarchie, RH, pair de confiance ou service de prévention et de santé au travail.</p>':''}`;
 }
-
-function buildReflections(scores) {
-  const sorted = [...AXES].sort((a, b) => scores[a.id] - scores[b.id]);
-  const top3weak = sorted.slice(0, 3);
-
-  const REFL = {
-    role: {
-      icon: '🧭',
-      strong: '<strong>Clarté de rôle :</strong> Tu sais où tu vas. Prends le temps de formaliser ta vision pour ton équipe — ce que tu portes en tête doit devenir visible pour eux.',
-      weak: '<strong>Clarté de rôle :</strong> Prendre 30 minutes pour écrire "ce qu\'on attend de moi dans les 3 prochains mois" — sans filtre, sans ce qui manque encore. Ce travail de clarification est la base de tout le reste.'
-    },
-    equipe: {
-      icon: '👥',
-      strong: '<strong>Relation à l\'équipe :</strong> Ta posture est lisible. L\'enjeu maintenant : identifier une personne-clé dans ton équipe qui a encore besoin que tu ailles vers elle.',
-      weak: '<strong>Relation à l\'équipe :</strong> Choisir une personne dans ton équipe et planifier un temps d\'échange informel cette semaine — pas pour parler travail, mais pour lui demander "comment elle vit les choses". Ce simple geste repositionne ta posture.'
-    },
-    energie: {
-      icon: '⚡',
-      strong: '<strong>Énergie & Récupération :</strong> Tu récupères bien. Assure-toi de ne pas "dépenser" ce capital sans le reconstituer — anticiper les périodes chargées est clé.',
-      weak: '<strong>Énergie & Récupération :</strong> Identifier un seul rituel de coupure — même 5 minutes — entre la fin du travail et le reste de ta soirée. Ce sas simple est souvent ce qui change tout sur la durée.'
-    },
-    decision: {
-      icon: '⚖️',
-      strong: '<strong>Décision & Légitimité :</strong> Tu décides avec confiance. Continue de documenter tes décisions et leurs résultats — c\'est ton meilleur antidote contre le doute futur.',
-      weak: '<strong>Décision & Légitimité :</strong> Noter une décision que tu as prise cette semaine et ce qu\'elle a permis — même petite. La légitimité se construit par l\'accumulation de preuves concrètes, pas par la conviction abstraite.'
-    },
-    cap: {
-      icon: '🌅',
-      strong: '<strong>Cap & Sens :</strong> Tu as un cap. L\'enjeu : le partager explicitement avec ton équipe pour qu\'ils sachent où tu vas — et où tu les emmènes.',
-      weak: '<strong>Cap & Sens :</strong> Compléter cette phrase : "Dans ce poste, dans 6 mois, ce que je veux avoir changé ou construit c\'est…". Cette phrase-cap, même imparfaite, te redonne de la direction quand l\'urgence prend toute la place.'
-    }
-  };
-
-  const reflDiv = document.getElementById('reflections');
-  reflDiv.innerHTML = top3weak.map(a => `
-    <div class="reflection-item">
-      <span class="refl-icon">${REFL[a.id].icon}</span>
-      <p class="refl-text">${scores[a.id] < 60 ? REFL[a.id].weak : REFL[a.id].strong}</p>
-    </div>
-  `).join('');
-}
-
-
-// ══════════════════════════════════════════
-// STORE PROFILE FOR EMAIL
-// ══════════════════════════════════════════
-let currentProfile = '';
-let currentScores = {};
-
-function buildEmailCapture(profile, scores) {
-  currentProfile = profile;
-  currentScores = scores;
-  const div = document.getElementById('emailCapture');
-  div.innerHTML = `
-    <div class="sep"></div>
-    <div class="email-box" id="emailBox">
-      <span class="email-label">Facultatif · 0 spam</span>
-      <h4>Reçois ton diagnostic<br><em>par email</em></h4>
-      <p>Pour y revenir quand tu veux — et recevoir<br>
-         2 ressources gratuites adaptées à ton profil.</p>
-      <div class="email-row">
-        <input class="email-input" id="emailField"
-               type="email" placeholder="Ton adresse email…"
-               autocomplete="email">
-        <button class="btn-email" onclick="submitEmail()">
-          Envoyer →
-        </button>
-      </div>
-      <span class="email-skip" onclick="skipEmail()">
-        Non merci, je continue sans
-      </span>
-    </div>
-  `;
-  sendHeight();
-}
-
-function submitEmail() {
-  const email = document.getElementById('emailField').value.trim();
-  if (!email || !email.includes('@')) {
-    document.getElementById('emailField').style.borderColor = 'var(--red)';
-    document.getElementById('emailField').placeholder = 'Adresse email invalide…';
-    return;
-  }
-  // Redirect to Systeme.io with email + profile as params
-  const params = new URLSearchParams({
-    email: email,
-    profil: currentProfile,
-    clarity: currentScores.role || '',
-    energie: currentScores.energie || '',
-    decision: currentScores.decision || ''
-  });
-  // Show success first
-  document.getElementById('emailBox').innerHTML = `
-    <div class="email-success">
-      <span class="check">✅</span>
-      <p><strong>C'est envoyé !</strong><br>
-         Vérifie ta boîte mail dans quelques minutes.<br>
-         <span style="font-size:.75rem;color:var(--muted)">
-           (pense à vérifier les spams si besoin)
-         </span>
-      </p>
-    </div>
-  `;
-  sendHeight();
-  // Submit to Systeme.io form endpoint (replace URL below)
-  setTimeout(function() {
-    window.open(
-      'https://atelierdecouverte.stephane-vachet.com/inscription',
-      '_blank'
-    );
-  }, 800);
-}
-
-function skipEmail() {
-  document.getElementById('emailCapture').innerHTML = '';
-  sendHeight();
-}
-
-
-function getProfileName(avg, scores) {
-  if (avg >= 75) return 'Manager en mouvement';
-  if (avg >= 55) return 'Manager en equilibre instable';
-  if (avg >= 35) return 'Manager sous pression';
-  return 'Manager en surcharge silencieuse';
-}
-
-function buildCTA(scores, avg) {
-  const cta = document.getElementById('ctaSection');
-
-  // Determine primary route
-  let primaryLabel, primaryText, primaryHref, secondText, secondHref, note;
-
-  if (avg < 45) {
-    // Urgent — RDV direct
-    primaryLabel = '→ Je veux un échange avec Stéphane';
-    primaryText = 'Ton diagnostic montre plusieurs zones en tension simultanément. Un appel découverte de 30 minutes peut t\'aider à identifier la priorité — et voir si un accompagnement personnalisé a du sens pour toi.';
-    primaryHref = 'https://atelierdecouverte.stephane-vachet.com/inscription'; // Masterclass (remplacer par Calendly si disponible)
-    secondText = 'Participer à la Masterclass gratuite';
-    secondHref = 'https://atelierdecouverte.stephane-vachet.com/inscription';
-    note = 'Appel découverte · 30 min · Gratuit et sans engagement';
-  } else if (avg < 65) {
-    // Masterclass + Cockpit
-    primaryLabel = '→ Participer à la Masterclass gratuite';
-    primaryText = 'Tu es exactement dans la situation que cette Masterclass adresse. 90 minutes pour comprendre pourquoi tu te vides — et quels leviers activer concrètement.';
-    primaryHref = 'https://atelierdecouverte.stephane-vachet.com/inscription';
-    secondText = 'Tester le Cockpit 3 Batteries (37€)';
-    secondHref = 'https://atelierdecouverte.stephane-vachet.com/inscription-3batteries';
-    note = 'Masterclass gratuite · 90 minutes · Prochain rendez-vous à confirmer';
-  } else {
-    // Cockpit + Masterclass
-    primaryLabel = '→ Obtenir le Cockpit 3 Batteries';
-    primaryText = 'Tu as de bonnes bases mais certaines dimensions méritent d\'être surveillées. Le Cockpit 3 Batteries te donne un outil pour lire ton état chaque matin — et agir avant que ça ne bascule.';
-    primaryHref = 'https://atelierdecouverte.stephane-vachet.com/inscription-3batteries';
-    secondText = 'Participer à la Masterclass gratuite';
-    secondHref = 'https://atelierdecouverte.stephane-vachet.com/inscription';
-    note = 'Mini-pack digital · 37€ · Accès immédiat';
-  }
-
-  cta.innerHTML = `
-    <span class="section-title">Ta prochaine étape</span>
-    <p style="font-size:.88rem;color:var(--ink);margin-bottom:1.5rem;line-height:1.6">${primaryText}</p>
-    <a href="${primaryHref}" class="cta-primary">${primaryLabel}</a>
-    <p class="cta-note">${note}</p>
-    <div class="or-divider" style="margin:1.2rem 0">ou</div>
-    <a href="${secondHref}" class="cta-secondary">${secondText}</a>
-    <div style="text-align:center;margin-top:1.5rem">
-      <button onclick="restartDiag()" style="background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;text-decoration:underline;font-family:'Inter',sans-serif">↺ Refaire le diagnostic</button>
-    </div>
-  `;
-}
-
-// ══════════════════════════════════════════
-// UTILS
-// ══════════════════════════════════════════
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-function restartDiag() {
-  answers = new Array(QUESTIONS.length).fill(null);
-  current = 0;
-  prenom = '';
-  prenomInput.value = '';
-  startBtn.classList.remove('active');
-  showScreen('s0');
-  window.scrollTo({top:0,behavior:'smooth'});
-  sendHeight();
-}
-
-// ══════════════════════════════════════════
-// AUTO-RESIZE IFRAME — envoie la hauteur au parent
-// ══════════════════════════════════════════
-function sendHeight() {
-  const h = Math.max(
-    document.body.scrollHeight,
-    document.body.offsetHeight,
-    document.documentElement.scrollHeight,
-    document.documentElement.offsetHeight
-  );
-  window.parent.postMessage({ height: h + 40 }, '*');
-}
-
-// Envoie dès le chargement
-window.addEventListener('load', function() {
-  sendHeight();
-  setInterval(sendHeight, 400);
-});
-
-// Envoie à chaque redimensionnement
-window.addEventListener('resize', sendHeight);
-
-// Patch showScreen pour envoyer après chaque changement d'écran
-const _origShowScreen = showScreen;
-showScreen = function(id) {
-  _origShowScreen(id);
-  setTimeout(sendHeight, 100);
-  setTimeout(sendHeight, 600);
-  setTimeout(sendHeight, 1200);
+const REFL = {
+ role: ['Clarifie les attentes avec ta hiérarchie et demande quels moyens et quelles priorités doivent être ajustés.','Formalise tes priorités et vérifie avec ta hiérarchie et ton équipe qu’elles restent partagées.'],
+ equipe: ['Planifie un échange d’écoute avec un membre de l’équipe et repère les obstacles collectifs qui peuvent être traités ensemble.','Conserve des temps d’écoute réguliers et vérifie que chacun comprend son rôle dans les projets.'],
+ energie: ['Repère une source de surcharge et un temps de récupération possible. Discute de la charge, des moyens et des arbitrages nécessaires avec les personnes concernées.','Protège les temps de récupération qui fonctionnent pour toi, notamment lors des périodes chargées.'],
+ decision: ['Choisis une décision récente, examine tes marges de manœuvre et clarifie les arbitrages que tu peux prendre ou partager.','Documente une décision et ses résultats. Vérifie que tes marges de décision restent adaptées à tes responsabilités.'],
+ cap: ['Écris ce que tu veux construire dans les six prochains mois et distingue ce qui dépend de toi, de l’équipe et de l’organisation.','Partage ton cap avec l’équipe et prévois un moment pour vérifier que les priorités gardent leur sens.']
 };
+function buildReflections(r) {
+  const sorted=[...AXES].sort((a,b)=>r.scores[a.id]-r.scores[b.id]);
+  $('reflections').innerHTML=sorted.map(a=>{
+    const s=r.scores[a.id], priority=r.vigilance.includes(a.id)?'Point de vigilance':r.lowest.includes(a.id)&&r.min<75&&r.min!==r.max?'Priorité de réflexion à explorer':classify(s);
+    return `<article class="reflection-item"><h3>${a.label} · ${priority}</h3><p class="refl-text">${REFL[a.id][s<75?0:1]}</p></article>`;
+  }).join('');
+}
+const PUBLIC_URL='https://casim1106-commits.github.io/diagnostic-panda/';
+const MASTERCLASS='https://atelierdecouverte.stephane-vachet.com/inscription';
+const COCKPIT='https://atelierdecouverte.stephane-vachet.com/inscription-3batteries';
+function buildCTA() {
+  $('ctaSection').innerHTML=`<h3 class="section-title">Découvrir PANDA (facultatif)</h3>
+    <p>Si tu souhaites approfondir ces pistes, tu peux découvrir les ressources proposées par Stéphane Vachet, quel que soit ton résultat.</p>
+    <a class="cta-primary" href="${MASTERCLASS}" target="_blank" rel="noopener noreferrer">Découvrir la masterclass gratuite PANDA</a>
+    <a class="cta-secondary" href="${COCKPIT}" target="_blank" rel="noopener noreferrer">Découvrir le Cockpit 3 Batteries (37 €)</a>
+    <p class="cta-note">Le lien de commande du Cockpit reste à confirmer.</p>
+    <p class="cta-note">Tu quittes le diagnostic en ouvrant ces liens. Aucun score n’est transmis par l’application.</p>`;
+}
+async function shareDiagnostic() {
+  const status=$('shareStatus'),field=$('shareLink');
+  status.textContent='';field.hidden=true;field.value=PUBLIC_URL;
+  try {
+    if(navigator.share){await navigator.share({title:'Diagnostic PANDA',url:PUBLIC_URL});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(PUBLIC_URL);status.textContent='Lien copié.';return;}
+  } catch(e) { if(e.name==='AbortError')return; }
+  field.hidden=false;field.focus();field.select();status.textContent='Copie ce lien pour le partager. Il ne contient pas tes résultats.';
+}
+function restartDiag() {
+  answers=new Array(QUESTIONS.length).fill(null);current=0;prenom='';
+  prenomInput.value='';$('prenomResult').textContent='';
+  ['radarChart','scoresGrid','profilBanner','reflections','ctaSection','qContainer','shareStatus'].forEach(id=>$(id).replaceChildren());
+  $('radarChart').setAttribute('aria-label','Radar des cinq dimensions');
+  $('radarFallback').hidden=true;$('shareLink').hidden=true;$('shareLink').value='';
+  $('btnBack').disabled=true;$('btnNext').disabled=true;$('btnNext').classList.remove('active');
+  $('progFill').style.width='10%';$('progressBar').setAttribute('aria-valuenow','1');$('qCount').textContent='1 / 10';$('axisLabel').textContent=QUESTIONS[0].axisLabel;
+  showScreen('s0');startBtn.focus({preventScroll:true});
+}
+
+// Iframe : message de hauteur seulement, jamais de prénom ou de résultat.
+// Origine exacte dérivée du referrer disponible uniquement en intégration.
+// En cas de referrer absent/invalide, aucune communication n'est effectuée.
+let parentOrigin=null;
+try { if(window.parent!==window&&document.referrer){const u=new URL(document.referrer);if(u.protocol==='https:'||u.protocol==='http:')parentOrigin=u.origin;} } catch (_) {}
+let lastHeight=0, heightScheduled=false;
+function sendHeight(){
+  heightScheduled=false;
+  if(!parentOrigin)return;
+  const height=Math.ceil(document.querySelector('.app').getBoundingClientRect().height)+40;
+  if(height!==lastHeight){lastHeight=height;window.parent.postMessage({height},parentOrigin);}
+}
+function scheduleHeight(){if(parentOrigin&&!heightScheduled){heightScheduled=true;requestAnimationFrame(sendHeight);}}
+window.addEventListener('load',scheduleHeight);
+window.addEventListener('resize',scheduleHeight);
+if(parentOrigin&&typeof ResizeObserver==='function')new ResizeObserver(scheduleHeight).observe(document.querySelector('.app'));
+
 </script>
 </body>
 </html>
