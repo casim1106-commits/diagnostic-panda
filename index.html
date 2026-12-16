@@ -8,7 +8,7 @@
 <meta name="description" content="Dix questions pour prendre du recul sur ta prise de poste managériale. Radar personnalisé, pistes concrètes et résultats gratuits.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Diagnostic PANDA | Où en es-tu dans ta prise de poste ?">
-<meta property="og:description" content="10 questions, 5 dimensions, un radar et des pistes d’action. Gratuit, sans adresse email obligatoire.">
+<meta property="og:description" content="10 questions, 5 dimensions, des résultats immédiats et un bilan d’action personnalisé sur demande.">
 <meta property="og:url" content="https://casim1106-commits.github.io/diagnostic-panda/">
 <meta property="og:image" content="https://casim1106-commits.github.io/diagnostic-panda/partage-panda.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Diagnostic PANDA. 10 questions pour faire le point sur ta prise de poste.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://casim1106-commits.github.io/diagnostic-panda/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:'Bebas Neue';src:url('fonts/bebas-neue.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Inter';src:url('fonts/inter-regular.ttf') format('truetype');font-weight:400;font-display:swap}
@@ -24,7 +24,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --ink:#1b2a3a;--blue:#2f5f86;--sky:#e3eef6;--paper:#f6f8fa;--line:#d5dee7;--peach:#d98a58;--green:#16724e;--muted:#52647a;
-  --red:#b4492a;--white:#fff;
+  --red:#b4492a;--white:#fff;--gold:#b7794d;--navy:#172b3d;
 }
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:400;line-height:1.65;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased}
@@ -170,19 +170,54 @@ button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
  .radar-wrap{padding:.45rem}.profil-banner{padding:1.15rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* V3 – finition premium, priorité et parcours de réception */
+body{background:linear-gradient(180deg,#edf2f5 0,#f8f7f4 440px,#f8f7f4 100%)}
+.app{max-width:760px}
+.hdr{padding:1.75rem 0 1.15rem}
+.hdr-panda{width:96px;margin-bottom:.75rem}
+.hdr-badge{background:#e0e9ed;color:#315d79;margin-bottom:1rem}
+.hdr h1{font-size:clamp(2.4rem,7vw,4.35rem)}
+.intro-block{padding:.35rem 0 1rem}
+.hero-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem 1rem;margin:1.2rem 0 .4rem;color:var(--blue);font-size:.84rem;font-weight:600}
+.hero-facts span{display:inline-flex;align-items:center;gap:.3rem}.hero-facts span::before{content:'✓';color:var(--green)}
+.privacy-detail{font-size:.82rem;color:var(--muted);max-width:620px;margin:1rem auto;line-height:1.65}
+.privacy-detail summary{cursor:pointer;color:var(--blue);font-weight:600;text-align:center;padding:.5rem}.privacy-detail p{margin:.5rem 0}
+.hdr,.results-hdr,.ftr{text-align:center}.ftr{margin-top:1.8rem}
+.radar-wrap,.q-card{box-shadow:0 10px 28px rgba(23,43,61,.05);border-color:#dbe1e3}
+.prog-bar{height:8px}.axis-pill{margin-bottom:.8rem}
+.opt.selected{border:2px solid var(--blue);box-shadow:0 0 0 1px var(--blue)}.opt:hover:not(.selected){background:#edf1f3}
+.opt-letter{margin-top:.1rem}.score-row{padding:.35rem 0}.score-track{height:9px}
+.section-title{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.07em;margin-bottom:.9rem}
+.result-overview{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;margin-bottom:1.15rem}
+.result-overview strong{display:block;font-size:1.8rem;color:var(--blue);line-height:1.2}.result-overview small{color:var(--muted);font-size:.78rem}
+.first-step{border-left:4px solid var(--gold);background:#fffaf4;border-radius:16px;padding:1.15rem 1.35rem;margin:1.4rem 0}
+.first-step h3{font-family:Inter,system-ui,sans-serif;text-transform:none;font-weight:700;font-size:1.1rem;letter-spacing:0;margin:.25rem 0 .4rem}.first-step p{font-size:.93rem}.first-step ul{padding-left:1.1rem;margin:.5rem 0}.first-step li{margin:.3rem 0}
+.reflection-item{border-radius:16px}.reflection-item h3{font-weight:700}.reflection-item:first-child{border-top:2px solid #d5dee7}
+.report-card{background:var(--navy);color:#fff;border-radius:24px;padding:1.7rem 1.75rem;margin:2rem 0;box-shadow:0 14px 36px rgba(23,43,61,.12)}
+.report-card .report-kicker{color:#e6c6a9;font-size:.74rem;letter-spacing:.10em;font-weight:700;text-transform:uppercase}
+.report-card h3{font-size:2.08rem;line-height:1.08;margin:.45rem 0 .7rem}.report-card p{color:#e4edf3;font-size:.93rem}.report-card ul{margin:.8rem 0 1.2rem;list-style:none;padding:0}.report-card li{font-size:.9rem;display:flex;gap:.6rem;align-items:baseline;margin:.3rem 0}.report-card li::before{content:'✓';color:#e6c6a9;font-weight:700}
+.report-card .field-label{font-size:.87rem;font-weight:700;display:block;margin:1rem 0 .4rem}.report-card input:not([type=checkbox]){width:100%;border-radius:10px;padding:.85rem 1rem;border:1px solid #d3dae0;background:white;color:#1b2a3a;font:inherit;min-height:48px}
+.report-card .cta-primary{background:#f1d5b9;color:#20364a;margin:.9rem 0 .5rem;border-radius:12px}.report-card .cta-primary:hover{box-shadow:0 6px 20px #0003}.report-card :focus-visible{outline-color:#f1d5b9}
+.report-card .consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.79rem;line-height:1.5;margin:1rem 0}.report-card .consent input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:#e6c6a9}
+.report-card .legal{font-size:.75rem;color:#c5d5e0;margin:.6rem 0}.report-card a{color:#f3ddc2}.report-card .report-status{margin:.8rem 0;font-weight:600;font-size:.88rem;min-height:1.2em}.report-card .report-status.error{color:#ffc8b4}.report-card [hidden], [hidden]{display:none!important}.report-card .demo-code{background:#2c485c;padding:.7rem;border-radius:9px;margin:.7rem 0;color:#fff4d8}.report-card .text-btn{color:#f3ddc2;background:none;border:0;text-decoration:underline;font:inherit;font-size:.83rem;padding:.45rem 0;cursor:pointer}
+.action-panel{display:flex;gap:.65rem;flex-wrap:wrap}.action-panel button{flex:1;min-width:145px;margin:0;font-size:.85rem;padding:.8rem}.action-panel .small-note{flex-basis:100%}.action-panel input{flex-basis:100%;max-width:none}
+.cta-section{border-top:1px solid var(--line);padding-top:1.5rem}.cta-section a{border-radius:12px}.cta-section .cta-note{text-align:left}
+@media (max-width:480px){.hero-facts{justify-content:flex-start;padding:0 .6rem}.hdr-panda{width:82px}.hdr h1{font-size:clamp(2.1rem,8vw,3rem)}.hdr p{font-size:.94rem}.report-card{padding:1.25rem}.report-card h3{font-size:1.85rem}.result-overview{padding:.85rem}.result-overview strong{font-size:1.55rem}.first-step{padding:1rem}.action-panel button{min-width:100%;}.opt-text{font-size:.95rem}.q-card{border-radius:18px}}
+@page{size:A4;margin:13mm}
 @media print{
  html,body{background:#fff!important;color:#000;font-size:10pt}
  .app{max-width:none;padding:0}
- #s0,#s1,.cta-section,.action-panel,.screen:not(.active){display:none!important}
+ #s0,#s1,.cta-section,.action-panel,.report-card,.screen:not(.active){display:none!important}
  .results{animation:none}
  .results-hdr,.ftr{padding:.4rem 0;margin:.5rem 0}
  .results-hdr h2{font-size:26pt}
  .results-panda,.ftr-panda{width:48px;height:auto}
  .radar-wrap{max-width:110mm;padding:0;margin:0 auto 1rem}
- .score-row,.reflection-item,.profil-banner,.notice{break-inside:avoid}
+ .score-row,.reflection-item,.profil-banner,.notice,.first-step,.result-overview,.radar-wrap{break-inside:avoid}
+ .section-title,h2,h3{break-after:avoid;page-break-after:avoid}.reflections{display:block}.reflection-item{margin-bottom:.35rem}.results-hdr{break-after:avoid}
  .score-fill,.radar-wrap svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .scores-grid,.reflections,.profil-banner{margin-bottom:1rem}
- .sep{display:none}
+ .sep{display:none}.radar-wrap,.q-card{box-shadow:none}.result-overview{padding:.4rem}.first-step{padding:.6rem}.ftr{break-inside:avoid}.hdr-badge{display:none}
 }
 </style>
 </head>
@@ -196,7 +231,7 @@ button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
       <img class="hdr-panda" src="panda.webp" alt="Le panda PANDA en costume" width="112" height="120">
       <span class="hdr-badge">Auto-diagnostic · 5 minutes</span>
       <h1>Où en es-tu vraiment<br>dans ta <em>prise de poste</em> ?</h1>
-      <p>10 questions, un radar personnalisé et des pistes concrètes pour prendre du recul et choisir ta prochaine action.</p>
+      <p>Fais le point sur tes cinq dimensions managériales, identifie tes ressources et choisis ton prochain pas.</p><div class="hero-facts"><span>10 questions</span><span>Résultats immédiats</span><span>Bilan d’action sur demande</span></div>
     </div>
 
     <div class="intro-block">
@@ -207,10 +242,10 @@ button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
     <div style="text-align:center">
       <button class="btn-next active" id="startBtn" onclick="startDiag()">Commencer mon diagnostic →</button>
     </div>
-    <p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:1.2rem">Gratuit · Sans inscription · Résultat immédiat</p>
+    <p style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:.8rem">Gratuit · Aucun email requis pour voir tes résultats</p>
 
     <p class="notice">Cet auto-diagnostic est un outil de réflexion personnelle. Il propose une photographie de ta situation à partir de tes réponses. Il ne constitue ni une évaluation psychologique ni un diagnostic médical.</p>
-    <p class="small-note">Tes réponses, ton prénom éventuel et tes scores sont traités dans cette page, sans envoi par l’application ni stockage persistant. L’hébergeur et les sites que tu visites peuvent traiter des données techniques de connexion. Si tu es dans une page intégrée, l’hôte reçoit uniquement la hauteur nécessaire à son affichage lorsque son origine est vérifiée.</p>
+    <p class="small-note">Tes réponses restent dans ton navigateur. Le bilan PDF enrichi est facultatif et nécessite une adresse email vérifiée lorsqu’il est disponible.</p><details class="privacy-detail"><summary>Confidentialité et usage des données</summary><p>Aucun compte ni cookie de suivi n’est nécessaire. Pour l’envoi du bilan uniquement, l’adresse email, les cinq scores et le pseudonyme éventuel servent à la réception du document ; les réponses individuelles ne sont pas envoyées. Les offres et conseils par email sont soumis à un accord séparé lorsqu’ils sont proposés. L’hébergeur et les services de messagerie peuvent traiter des données techniques et les messages qu’ils acheminent. Dans une intégration autorisée, la page parente reçoit seulement une hauteur d’affichage.</p></details>
     <div class="ftr">
       <img class="ftr-panda" src="panda.webp" alt="" width="48" height="52">
       <div class="ftr-name">Stéphane Vachet</div>
@@ -246,9 +281,10 @@ button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
       <div class="results-hdr">
         <img class="results-panda" src="panda.webp" alt="" width="84" height="90">
         <h2 id="resultTitle" tabindex="-1">Ta situation actuelle<em id="prenomResult"></em></h2>
-        <p>Voici une lecture de tes réponses sur les cinq dimensions de la prise de poste.</p>
+        <p>Une lecture de ta situation, pour décider de la suite.</p>
       </div>
 
+      <div class="result-overview"><div><small>Ton repère moyen</small><strong id="overviewAvg">—</strong></div><div><small>Dimensions à examiner</small><strong id="overviewWeak">—</strong></div></div>
       <!-- RADAR -->
       <div class="radar-wrap">
         <div id="radarChart" role="img" aria-label="Radar des cinq dimensions"></div>
@@ -264,6 +300,7 @@ button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
       <!-- PROFIL -->
       <div class="profil-banner" id="profilBanner"></div>
+      <section class="first-step" id="firstStep" aria-label="Ton premier pas"></section>
 
       <!-- REFLECTIONS -->
       <span class="section-title">Tes pistes de réflexion prioritaires</span>
@@ -272,12 +309,33 @@ button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
       <div class="sep"></div>
 
       <p class="notice">Cet auto-diagnostic est un outil de réflexion personnelle. Il propose une photographie de ta situation à partir de tes réponses. Il ne constitue ni une évaluation psychologique ni un diagnostic médical.</p>
-      <section class="action-panel" aria-label="Conserver ou refaire le diagnostic">
-        <h3 class="section-title">Conserve tes résultats</h3>
-        <p class="small-note">Tu peux imprimer cette page ou sélectionner « Enregistrer en PDF » dans la fenêtre d’impression. Le diagnostic et les deux ressources annoncés par email ne sont actuellement pas envoyés.</p>
-        <button type="button" class="cta-primary" id="printBtn" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+      <section class="report-card" id="reportCard" aria-labelledby="reportHeading">
+        <p class="report-kicker">Bilan personnel PANDA</p>
+        <h3 id="reportHeading">Ton diagnostic, transformé en plan d’action</h3>
+        <p>Reçois gratuitement ton compte-rendu personnalisé, pour passer de la lucidité à l’action.</p>
+        <ul><li>Radar et lecture de tes cinq dimensions</li><li>Premiers pas adaptés à tes priorités</li><li>Plan d’action progressif sur sept jours</li><li>Fiche de préparation d’un échange managérial et bilan J+7</li></ul>
+        <p id="reportUnavailable" class="legal" role="status">L’envoi du bilan n’est pas encore disponible. Tes résultats restent consultables ci-dessus.</p>
+        <form id="emailForm" hidden autocomplete="off">
+          <label for="reportEmail" class="field-label">Ton adresse email</label>
+          <input id="reportEmail" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="prenom@exemple.fr" aria-describedby="emailHelp">
+          <p class="legal" id="emailHelp">Un code de vérification te sera envoyé, puis ton bilan PDF. Aucune inscription commerciale obligatoire.</p>
+          <label class="consent" id="marketingWrap" hidden><input type="checkbox" id="marketingConsent"><span>Je souhaite aussi recevoir les conseils, ressources et offres PANDA de Stéphane Vachet par email. (Facultatif ; désinscription possible à tout moment.)</span></label>
+          <button type="submit" id="requestCodeBtn" class="cta-primary">Recevoir mon code de vérification</button>
+          <p class="legal">Ton email sert à l’envoi demandé. Après vérification, seuls tes cinq scores et ton pseudonyme éventuel sont transmis pour créer le PDF. <a id="privacyLink" hidden target="_blank" rel="noopener noreferrer">Notice de confidentialité</a></p>
+        </form>
+        <form id="codeForm" hidden autocomplete="off">
+          <p id="demoCode" class="demo-code" hidden></p>
+          <label for="reportCode" class="field-label">Saisis le code à six chiffres</label>
+          <input id="reportCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+          <button type="submit" id="verifyCodeBtn" class="cta-primary">Vérifier et recevoir mon bilan PDF</button>
+          <button type="button" class="text-btn" id="changeEmailBtn">Modifier mon adresse ou demander un nouveau code</button>
+        </form>
+        <p id="reportStatus" class="report-status" role="status" aria-live="polite"></p>
+        <a id="demoDownload" class="cta-primary" hidden download="PANDA-Bilan-personnel-DEMO.pdf">Télécharger le bilan de démonstration</a>
+      </section>
+      <section class="action-panel" aria-label="Refaire ou partager le diagnostic">
         <button type="button" class="cta-secondary" onclick="restartDiag()">Refaire le diagnostic</button>
-        <button type="button" class="cta-secondary" id="shareBtn" onclick="shareDiagnostic()">Partager le lien du diagnostic</button>
+        <button type="button" class="cta-secondary" id="shareBtn" onclick="shareDiagnostic()" disabled>Partager le lien du diagnostic</button>
         <p class="small-note" id="shareStatus" role="status"></p>
         <input id="shareLink" class="name-input" type="url" aria-label="Lien public à copier" readonly hidden>
       </section>
@@ -505,7 +563,9 @@ function buildResults() {
   buildScoreBars(result.scores);
   buildSituation(result);
   buildReflections(result);
+  buildFirstStep(result);
   buildCTA();
+  loadReportConfig();
   showScreen('s2');
   try { buildRadar(result.scores); }
   catch (_) { $('radarChart').replaceChildren(); $('radarFallback').hidden=false; }
@@ -578,30 +638,92 @@ function buildReflections(r) {
     return `<article class="reflection-item"><h3>${a.label} · ${priority}</h3><p class="refl-text">${REFL[a.id][s<75?0:1]}</p></article>`;
   }).join('');
 }
-const PUBLIC_URL='https://casim1106-commits.github.io/diagnostic-panda/';
-const MASTERCLASS='https://atelierdecouverte.stephane-vachet.com/inscription';
-const COCKPIT='https://atelierdecouverte.stephane-vachet.com/inscription-3batteries';
-function buildCTA() {
-  $('ctaSection').innerHTML=`<h3 class="section-title">Découvrir PANDA (facultatif)</h3>
-    <p>Si tu souhaites approfondir ces pistes, tu peux découvrir les ressources proposées par Stéphane Vachet, quel que soit ton résultat.</p>
-    <a class="cta-primary" href="${MASTERCLASS}" target="_blank" rel="noopener noreferrer">Découvrir la masterclass gratuite PANDA</a>
-    <a class="cta-secondary" href="${COCKPIT}" target="_blank" rel="noopener noreferrer">Découvrir le Cockpit 3 Batteries (37 €)</a>
-    <p class="cta-note">Le lien de commande du Cockpit reste à confirmer.</p>
-    <p class="cta-note">Tu quittes le diagnostic en ouvrant ces liens. Aucun score n’est transmis par l’application.</p>`;
+function buildFirstStep(r) {
+  $('overviewAvg').textContent=r.avg+'/100';
+  $('overviewWeak').textContent=String(r.vigilance.length+r.consolidate.length)+'/5';
+  const lowest=r.lowest.map(id=>AXES.find(a=>a.id===id));
+  let content;
+  if(r.min===r.max) content='<h3>Choisis une dimension selon ta situation réelle</h3><p>Tes cinq scores sont identiques. Demande-toi : « Quel changement concret m’aiderait le plus cette semaine ? »</p>';
+  else if(r.min>=75) content='<h3>Entretiens ce qui fonctionne</h3><p>Choisis une pratique que tu veux préserver cette semaine, et bloque un moment pour vérifier qu’elle reste possible.</p>';
+  else if(lowest.length>1) content='<h3>Plusieurs dimensions à égalité</h3><p>'+lowest.map(a=>a.label).join(' · ')+'. Choisis celle sur laquelle tu peux agir avec les ressources disponibles.</p>';
+  else content='<h3>'+lowest[0].label+'</h3><p>'+REFL[lowest[0].id][0]+'</p>';
+  $('firstStep').innerHTML='<span class="section-title">Ton premier pas</span>'+content+'<p style="margin-top:.6rem"><strong>Dans les 48 heures :</strong> choisis une action de 10 minutes et, si nécessaire, identifie la personne avec qui en parler.</p>';
 }
+let publicConfig={enabled:false,marketing:false,mode:'disabled',public_url:'',masterclass_url:'',cockpit_url:'',privacy_url:'',parent_origin:''};
+let reportRun=0, challengeId='', demoBlobUrl='', configReady=false;
+function reportMessage(message,error=false){$('reportStatus').textContent=message;$('reportStatus').classList.toggle('error',error);scheduleHeight()}
+function validHttps(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(_){return ''}}
+function buildCTA(){
+  const links=[['masterclass_url','Découvrir la masterclass gratuite PANDA'],['cockpit_url','Découvrir le Cockpit 3 Batteries (37 €)']];
+  const section=$('ctaSection');section.replaceChildren();let visible=0;
+  for(const [key,label] of links){const url=validHttps(publicConfig[key]);if(!url)continue;
+    if(!visible){const h=document.createElement('h3');h.className='section-title';h.textContent='Découvrir PANDA (facultatif)';section.append(h)}
+    const a=document.createElement('a');a.className=visible?'cta-secondary':'cta-primary';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;section.append(a);visible++;
+  }section.hidden=!visible;
+  $('shareBtn').disabled=!validHttps(publicConfig.public_url);
+}
+function resetReport(){
+  reportRun++;challengeId='';configReady=false;publicConfig={enabled:false,marketing:false,mode:'disabled'};
+  if(demoBlobUrl){URL.revokeObjectURL(demoBlobUrl);demoBlobUrl=''}
+  $('emailForm').hidden=true;$('codeForm').hidden=true;$('demoDownload').hidden=true;$('demoDownload').removeAttribute('href');
+  $('reportEmail').value='';$('reportCode').value='';$('marketingConsent').checked=false;$('requestCodeBtn').disabled=false;$('verifyCodeBtn').disabled=false;
+  $('demoCode').hidden=true;$('demoCode').textContent='';$('reportUnavailable').hidden=false;$('reportUnavailable').textContent='L’envoi du bilan n’est pas encore disponible. Tes résultats restent consultables ci-dessus.';
+  $('privacyLink').hidden=true;$('privacyLink').removeAttribute('href');reportMessage('');
+}
+async function loadReportConfig(){
+  const run=++reportRun;
+  try {
+    if(!['http:','https:'].includes(window.location.protocol))return;
+    const response=await fetch('/api/config',{cache:'no-store',credentials:'omit'});if(!response.ok)return;
+    const cfg=await response.json();if(run!==reportRun)return;
+    publicConfig=cfg;configReady=true;buildCTA();
+    if(window.parent!==window && typeof cfg.parent_origin==='string' && cfg.parent_origin && parentOrigin===new URL(cfg.parent_origin).origin){parentAllowed=true;scheduleHeight()}
+    if(!cfg.enabled)return;
+    $('reportUnavailable').hidden=cfg.mode!=='demo';
+    if(cfg.mode==='demo')$('reportUnavailable').textContent='Mode démonstration locale : utilise une adresse fictive @example.test. Aucun email réel ne sera envoyé.';
+    $('emailForm').hidden=false;$('marketingWrap').hidden=!cfg.marketing;
+    const link=validHttps(cfg.privacy_url);if(link){$('privacyLink').href=link;$('privacyLink').hidden=false}
+
+  }catch(_){/* Site statique ou service indisponible : pas de faux envoi. */}finally{scheduleHeight()}
+}
+async function api(path,body){
+  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit'});
+  let data;try{data=await response.json()}catch(_){throw Error('Le service est momentanément indisponible. Réessaie plus tard.')}
+  if(!response.ok)throw Error(data.error||'Le service est momentanément indisponible.');return data;
+}
+$('emailForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!configReady||!publicConfig.enabled||$('requestCodeBtn').disabled)return;
+  const run=reportRun; $('requestCodeBtn').disabled=true;reportMessage(publicConfig.mode==='demo'?'Simulation de l’envoi du code…':'Envoi du code en cours…');
+  try{const data=await api('/api/report/request',{email:$('reportEmail').value.trim(),marketing:publicConfig.marketing&&$('marketingConsent').checked===true});if(run!==reportRun)return;
+    challengeId=data.challenge;$('emailForm').hidden=true;$('codeForm').hidden=false;$('reportCode').value='';
+    if(publicConfig.mode==='demo'&&data.demo_code){$('demoCode').hidden=false;$('demoCode').textContent='Code de démonstration : '+data.demo_code}
+    reportMessage(publicConfig.mode==='demo'?'Code simulé : aucun email envoyé.':'Le code a été transmis au service de messagerie. Vérifie ta boîte et tes courriers indésirables.');$('reportCode').focus();
+  }catch(err){if(run===reportRun)reportMessage(err.message,true)}finally{if(run===reportRun)$('requestCodeBtn').disabled=false;scheduleHeight()}
+});
+$('codeForm').addEventListener('submit',async e=>{
+  e.preventDefault();const result=calculateScores(answers);if(!result||!challengeId||$('verifyCodeBtn').disabled)return;
+  const run=reportRun;$('verifyCodeBtn').disabled=true;reportMessage('Création de ton bilan…');
+  try{const data=await api('/api/report/verify',{challenge:challengeId,code:$('reportCode').value,scores:result.scores,prenom});if(run!==reportRun)return;
+    challengeId='';$('codeForm').hidden=true;$('demoCode').textContent='';$('reportEmail').value='';$('reportCode').value='';$('marketingConsent').checked=false;
+    if(data.mode==='demo'&&data.pdf){const bytes=Uint8Array.from(atob(data.pdf),x=>x.charCodeAt(0));demoBlobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));$('demoDownload').href=demoBlobUrl;$('demoDownload').hidden=false;reportMessage('Bilan généré en démonstration. Aucun email réel n’a été envoyé.')}
+    else{reportMessage('Ton bilan a été accepté par le service de messagerie. Vérifie ta boîte de réception et tes indésirables.'+(data.marketing==='failed'?' L’inscription aux conseils n’a pas abouti.':'') )}
+  }catch(err){if(run===reportRun)reportMessage(err.message,true)}finally{if(run===reportRun)$('verifyCodeBtn').disabled=false;scheduleHeight()}
+});
+$('changeEmailBtn').addEventListener('click',()=>{reportRun++;challengeId='';$('reportCode').value='';$('codeForm').hidden=true;$('demoCode').hidden=true;$('demoCode').textContent='';$('emailForm').hidden=false;$('requestCodeBtn').disabled=false;$('verifyCodeBtn').disabled=false;reportMessage('');$('reportEmail').focus();scheduleHeight()});
 async function shareDiagnostic() {
   const status=$('shareStatus'),field=$('shareLink');
-  status.textContent='';field.hidden=true;field.value=PUBLIC_URL;
+  const publicUrl=validHttps(publicConfig.public_url);if(!publicUrl)return;
+  status.textContent='';field.hidden=true;field.value=publicUrl;
   try {
-    if(navigator.share){await navigator.share({title:'Diagnostic PANDA',url:PUBLIC_URL});return;}
-    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(PUBLIC_URL);status.textContent='Lien copié.';return;}
+    if(navigator.share){await navigator.share({title:'Diagnostic PANDA',url:publicUrl});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(publicUrl);status.textContent='Lien copié.';return;}
   } catch(e) { if(e.name==='AbortError')return; }
   field.hidden=false;field.focus();field.select();status.textContent='Copie ce lien pour le partager. Il ne contient pas tes résultats.';
 }
 function restartDiag() {
-  answers=new Array(QUESTIONS.length).fill(null);current=0;prenom='';
+  resetReport();answers=new Array(QUESTIONS.length).fill(null);current=0;prenom='';
   prenomInput.value='';$('prenomResult').textContent='';
-  ['radarChart','scoresGrid','profilBanner','reflections','ctaSection','qContainer','shareStatus'].forEach(id=>$(id).replaceChildren());
+  ['radarChart','scoresGrid','profilBanner','reflections','ctaSection','qContainer','shareStatus','firstStep','overviewAvg','overviewWeak'].forEach(id=>$(id).replaceChildren());
   $('radarChart').setAttribute('aria-label','Radar des cinq dimensions');
   $('radarFallback').hidden=true;$('shareLink').hidden=true;$('shareLink').value='';
   $('btnBack').disabled=true;$('btnNext').disabled=true;$('btnNext').classList.remove('active');
@@ -612,17 +734,17 @@ function restartDiag() {
 // Iframe : message de hauteur seulement, jamais de prénom ou de résultat.
 // Origine exacte dérivée du referrer disponible uniquement en intégration.
 // En cas de referrer absent/invalide, aucune communication n'est effectuée.
-let parentOrigin=null;
+let parentOrigin=null,parentAllowed=false;
 try { if(window.parent!==window&&document.referrer){const u=new URL(document.referrer);if(u.protocol==='https:'||u.protocol==='http:')parentOrigin=u.origin;} } catch (_) {}
 let lastHeight=0, heightScheduled=false;
 function sendHeight(){
   heightScheduled=false;
-  if(!parentOrigin)return;
+  if(!parentOrigin||!parentAllowed)return;
   const height=Math.ceil(document.querySelector('.app').getBoundingClientRect().height)+40;
   if(height!==lastHeight){lastHeight=height;window.parent.postMessage({height},parentOrigin);}
 }
 function scheduleHeight(){if(parentOrigin&&!heightScheduled){heightScheduled=true;requestAnimationFrame(sendHeight);}}
-window.addEventListener('load',scheduleHeight);
+window.addEventListener('load',()=>{if(parentOrigin)loadReportConfig();scheduleHeight()});
 window.addEventListener('resize',scheduleHeight);
 if(parentOrigin&&typeof ResizeObserver==='function')new ResizeObserver(scheduleHeight).observe(document.querySelector('.app'));
 
